@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"dubbo.apache.org/dubbo-go/v3/config"
+	_ "dubbo.apache.org/dubbo-go/v3/imports"
 	hessian "github.com/apache/dubbo-go-hessian2"
 	"github.com/dubbogo/gost/log/logger"
 )
@@ -23,9 +24,10 @@ func main() {
 	config.SetProviderService(&UserProvider2{})
 	config.SetProviderService(&ComplexProvider{})
 	config.SetProviderService(&WrapperArrayClassProvider{})
-	if err := config.Load(config.WithPath("server/conf/dubbo.yaml")); err != nil {
+	if err := config.Load(config.WithPath("../conf/dubbo.yaml")); err != nil {
 		panic(err)
 	}
+	initSignal()
 }
 func initSignal() {
 	signals := make(chan os.Signal, 1)

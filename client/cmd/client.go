@@ -20,7 +20,7 @@ func main() {
 	hessian.RegisterPOJO(&User{})
 
 	config.SetConsumerService(userProvider)
-	if err := config.Load(config.WithPath("client/conf/dubbo.yaml")); err != nil {
+	if err := config.Load(config.WithPath("../conf/dubbo.yaml")); err != nil {
 		panic(err)
 	}
 	logger.Infof("\n\ntest")
