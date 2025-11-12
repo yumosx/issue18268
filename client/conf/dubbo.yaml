@@ -1,11 +1,11 @@
 dubbo:
   consumer:
     references:
+      request-timeout: "10s"
       UserProvider:
         url: dubbo://localhost:20000
         protocol: dubbo
         interface: org.apache.dubbo.sample.UserProvider
-        timeout: "3s"
   logger:
     zap-config:
       level: info
