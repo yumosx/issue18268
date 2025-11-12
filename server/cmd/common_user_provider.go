@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"strconv"
+	"time"
 
 	"github.com/apache/dubbo-go-hessian2/java_exception"
 
@@ -30,6 +31,9 @@ func (u *CommonUserProvider) GetUser(ctx context.Context, req *User) (*User, err
 	)
 
 	gxlog.CInfo("req:%#v", req)
+
+	time.Sleep(10 * time.Second)
+
 	user, err = u.getUser(req.ID)
 	if err == nil {
 		gxlog.CInfo("rsp:%#v", user)
